@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Students | View</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+
+        <!-- NAME -->
+        <h2 th:text="${student.name}"></h2>
+        <hr/>
+
+        <!-- DETAILS -->
+        <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+        <p><strong>Course:</strong> <span th:text="${student.course}"></span></p>
+        <p><strong>Age:</strong> <span th:text="${student.age}"></span></p>
+        <p><strong>CGPA:</strong> <span th:text="${student.cgpa}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${student.phone}"></span></p>
+        <p><strong>Gender:</strong> <span th:text="${student.gender}"></span></p>
+        <p><strong>Status:</strong>
+            <span th:text="${student.active ? 'Active' : 'Inactive'}"></span>
+        </p>
+
+        <hr/>
+
+        <!-- ACTION BUTTONS -->
+        <a href="/students" class="btn btn-secondary">Back</a>
+        <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-warning">Edit</a>
+
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
